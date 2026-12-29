@@ -7,6 +7,11 @@
 <meta name="theme-color" content="#f8dce9">
 <title>دفتر برنامه‌ریزی مبینا</title>
 
+<!-- Vazirmatn Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{
  --pink:#d77eaa;
@@ -16,15 +21,28 @@
  --muted:#987d8e;
  --line:#f0dce7;
 }
-*{box-sizing:border-box}
+
+*{
+ box-sizing:border-box;
+}
+
 body{
  margin:0;
  background:linear-gradient(145deg,#fff6fa,#f7f1ff);
- font-family:Tahoma,"Segoe UI",sans-serif;
+ font-family:'Vazirmatn',Tahoma,sans-serif;
  color:var(--ink);
  padding:20px 12px 45px;
 }
-main{max-width:780px;margin:auto}
+
+button,input{
+ font-family:inherit;
+}
+
+main{
+ max-width:780px;
+ margin:auto;
+}
+
 .hero{
  background:linear-gradient(135deg,#f9ddea,#f0e5fb);
  border:1px solid #f1d4e4;
@@ -33,10 +51,32 @@ main{max-width:780px;margin:auto}
  text-align:center;
  box-shadow:0 10px 30px #bd8da51c;
 }
-.eyebrow{font-size:11px;letter-spacing:2px;color:#a45e84}
-.hero h1{font-size:26px;color:#873d69;margin:12px 0 7px}
-.hero p{margin:6px;color:#986181;font-size:13px}
-.ornament{font-size:25px;color:#b96f9a;margin:12px}
+
+.eyebrow{
+ font-size:11px;
+ letter-spacing:2px;
+ color:#a45e84;
+}
+
+.hero h1{
+ font-size:26px;
+ color:#873d69;
+ margin:12px 0 7px;
+ font-weight:800;
+}
+
+.hero p{
+ margin:6px;
+ color:#986181;
+ font-size:13px;
+}
+
+.ornament{
+ font-size:25px;
+ color:#b96f9a;
+ margin:12px;
+}
+
 .panel{
  background:#fff;
  border:1px solid var(--line);
@@ -45,31 +85,67 @@ main{max-width:780px;margin:auto}
  margin-top:15px;
  box-shadow:0 7px 22px #b88ba414;
 }
-.panel h2{font-size:17px;margin:0 0 15px;color:var(--deep)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+
+.panel h2{
+ font-size:17px;
+ margin:0 0 15px;
+ color:var(--deep);
+ font-weight:700;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+}
+
 .stat{
  background:#fff2f8;
  border-radius:15px;
  padding:12px 5px;
  text-align:center;
 }
-.stat:nth-child(2){background:#f5f0ff}
-.stat:nth-child(3){background:#fff6ec}
-.stat strong{display:block;font-size:23px;color:#b44f85}
-.stat span{font-size:11px;color:var(--muted)}
+
+.stat:nth-child(2){
+ background:#f5f0ff;
+}
+
+.stat:nth-child(3){
+ background:#fff6ec;
+}
+
+.stat strong{
+ display:block;
+ font-size:23px;
+ color:#b44f85;
+ font-weight:800;
+}
+
+.stat span{
+ font-size:11px;
+ color:var(--muted);
+}
+
 .progress-head{
  display:flex;
  justify-content:space-between;
  align-items:center;
  margin-bottom:10px;
 }
-.percent{font-size:25px;font-weight:bold;color:#b44f85}
+
+.percent{
+ font-size:25px;
+ font-weight:800;
+ color:#b44f85;
+}
+
 .track{
  height:11px;
  background:#f4e5ed;
  border-radius:99px;
  overflow:hidden;
 }
+
 .bar{
  height:100%;
  width:0;
@@ -77,11 +153,13 @@ main{max-width:780px;margin:auto}
  border-radius:99px;
  transition:width .25s;
 }
+
 .exams{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:8px;
 }
+
 .exam{
  display:flex;
  align-items:center;
@@ -91,14 +169,16 @@ main{max-width:780px;margin:auto}
  padding:9px;
  font-size:12px;
 }
+
 .exam time{
  background:#f3d9e8;
  color:#985078;
  border-radius:8px;
  padding:5px 7px;
  white-space:nowrap;
- font-weight:bold;
+ font-weight:700;
 }
+
 .toolbar{
  display:flex;
  justify-content:space-between;
@@ -106,7 +186,14 @@ main{max-width:780px;margin:auto}
  gap:8px;
  margin:19px 2px 10px;
 }
-.toolbar h2{margin:0;color:var(--deep);font-size:19px}
+
+.toolbar h2{
+ margin:0;
+ color:var(--deep);
+ font-size:19px;
+ font-weight:700;
+}
+
 .btn{
  border:1px solid #e8c8d9;
  background:#fff;
@@ -116,8 +203,13 @@ main{max-width:780px;margin:auto}
  font:inherit;
  font-size:12px;
  cursor:pointer;
+ transition:.2s;
 }
-.btn:hover{background:#fff0f7}
+
+.btn:hover{
+ background:#fff0f7;
+}
+
 .day{
  background:white;
  border:1px solid var(--line);
@@ -126,6 +218,7 @@ main{max-width:780px;margin:auto}
  overflow:hidden;
  box-shadow:0 4px 13px #b88ba40d;
 }
+
 .day-head{
  width:100%;
  border:0;
@@ -139,15 +232,22 @@ main{max-width:780px;margin:auto}
  color:inherit;
  font:inherit;
 }
+
 .day-title{
  display:flex;
  align-items:center;
  gap:9px;
  flex-wrap:wrap;
- font-weight:bold;
+ font-weight:700;
  color:#925078;
 }
-.dow{font-size:11px;color:#aa8b9d;font-weight:normal}
+
+.dow{
+ font-size:11px;
+ color:#aa8b9d;
+ font-weight:400;
+}
+
 .examtag{
  font-size:10px;
  background:#e6f4eb;
@@ -155,17 +255,24 @@ main{max-width:780px;margin:auto}
  padding:5px 8px;
  border-radius:99px;
 }
+
 .day-meta{
  display:block;
  color:#a28a98;
  font-size:10px;
  margin-top:6px;
 }
-.chev{color:#b8799d;font-size:18px}
+
+.chev{
+ color:#b8799d;
+ font-size:18px;
+}
+
 .tasks{
  border-top:1px solid #f4e5ed;
  padding:9px 15px 13px;
 }
+
 .task{
  display:flex;
  align-items:flex-start;
@@ -173,26 +280,33 @@ main{max-width:780px;margin:auto}
  padding:10px 2px;
  border-bottom:1px solid #f8eff4;
  font-size:13px;
- line-height:1.8;
+ line-height:1.9;
  cursor:pointer;
 }
-.task:last-child{border-bottom:0}
+
+.task:last-child{
+ border-bottom:0;
+}
+
 .task input{
  appearance:none;
+ -webkit-appearance:none;
  flex:0 0 19px;
  width:19px;
  height:19px;
  border:1.7px solid #d9a8c3;
  border-radius:6px;
- margin:2px 0 0;
+ margin:3px 0 0;
  cursor:pointer;
  background:#fff;
  position:relative;
 }
+
 .task input:checked{
  background:#d77eaa;
  border-color:#d77eaa;
 }
+
 .task input:checked:after{
  content:"✓";
  color:white;
@@ -202,11 +316,16 @@ main{max-width:780px;margin:auto}
  font-size:14px;
  font-weight:bold;
 }
+
 .task.done span{
  color:#b09aa7;
  text-decoration:line-through;
 }
-.day.complete{border-color:#d9c8e8}
+
+.day.complete{
+ border-color:#d9c8e8;
+}
+
 .day.complete .day-title:after{
  content:"✓";
  font-size:11px;
@@ -218,12 +337,14 @@ main{max-width:780px;margin:auto}
  display:inline-grid;
  place-items:center;
 }
+
 .footer{
  text-align:center;
  color:#b18b9f;
  font-size:11px;
  padding:20px 5px;
 }
+
 .sync{
  display:flex;
  align-items:center;
@@ -232,7 +353,9 @@ main{max-width:780px;margin:auto}
  font-size:11px;
  color:#96788a;
  margin-top:12px;
+ line-height:1.8;
 }
+
 .dot{
  width:8px;
  height:8px;
@@ -240,17 +363,46 @@ main{max-width:780px;margin:auto}
  background:#c9a9bb;
  flex-shrink:0;
 }
-.dot.ok{background:#55a879}
-.dot.err{background:#d16e77}
+
+.dot.ok{
+ background:#55a879;
+}
+
+.dot.err{
+ background:#d16e77;
+}
 
 @media(max-width:480px){
- body{padding:12px 9px 35px}
- .hero h1{font-size:23px}
- .panel{padding:14px}
- .exams{gap:6px}
- .exam{font-size:11px;padding:8px 6px}
- .day-head{padding:12px}
- .tasks{padding:7px 12px 10px}
+
+ body{
+  padding:12px 9px 35px;
+ }
+
+ .hero h1{
+  font-size:23px;
+ }
+
+ .panel{
+  padding:14px;
+ }
+
+ .exams{
+  gap:6px;
+ }
+
+ .exam{
+  font-size:11px;
+  padding:8px 6px;
+ }
+
+ .day-head{
+  padding:12px;
+ }
+
+ .tasks{
+  padding:7px 12px 10px;
+ }
+
 }
 </style>
 </head>
@@ -267,6 +419,7 @@ main{max-width:780px;margin:auto}
 </header>
 
 <section class="panel">
+
  <h2>آمار پیشرفت من</h2>
 
  <div class="progress-head">
@@ -279,24 +432,29 @@ main{max-width:780px;margin:auto}
  </div>
 
  <div class="stats" style="margin-top:14px">
+
   <div class="stat">
    <strong id="completed">۰</strong>
    <span>انجام‌شده</span>
   </div>
+
   <div class="stat">
    <strong id="remaining">۰</strong>
    <span>باقی‌مانده</span>
   </div>
+
   <div class="stat">
    <strong id="total">۰</strong>
    <span>کل کارها</span>
   </div>
+
  </div>
 
  <div class="sync">
   <i class="dot" id="syncDot"></i>
   <span id="syncText">در حال اتصال به فضای ابری...</span>
  </div>
+
 </section>
 
 <section class="panel">
@@ -312,19 +470,24 @@ main{max-width:780px;margin:auto}
 <div id="days"></div>
 
 <div class="footer">
+
  You can do it, Mobina! ♡
+
  <br><br>
+
  <button class="btn" id="reset">پاک کردن تمام تیک‌ها</button>
+
  <p>تغییرات پس از اتصال، بین دستگاه‌ها همگام می‌شوند.</p>
+
 </div>
 
 </main>
 
 <script>
 
-/* =========================
-   ۱. برنامه روزانه
-========================= */
+/* ===================================
+   ۱. اطلاعات برنامه روزانه
+=================================== */
 
 const days = [
 
@@ -550,128 +713,173 @@ const days = [
 ];
 
 
-/* =========================
-   ۲. تنظیمات
-========================= */
+/* ===================================
+   ۲. تنظیمات ذخیره‌سازی
+=================================== */
 
-const STORE_KEY = "mobina-study-diary-v1";
+const STORE_KEY="mobina-study-diary-v1";
 
-const BIN_ID = "6b2a644d27a63f3294d3a036";
+const BIN_ID="6b2a644d27a63f3294d3a036";
 
-const ACCESS_KEY = "$2a$10$EdD1Tb2fCrYeGJ2yGfclLeYEzNveoogK/6/gGTlYwaK0Sb8DcharG";
+const ACCESS_KEY="$2a$10$EdD1Tb2fCrYeGJ2yGfclLeYEzNveoogK/6/gGTlYwaK0Sb8DcharG";
 
-const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+const API_URL=`https://api.jsonbin.io/v3/b/${BIN_ID}`;
 
-const total = days.reduce((n,d)=>n+d[3].length,0);
+const total=days.reduce((n,d)=>n+d[3].length,0);
 
-const fa = n => Number(n).toLocaleString("fa-IR");
+const fa=n=>Number(n).toLocaleString("fa-IR");
 
-const defaultDone = [];
 
-days.forEach((day,i)=>{
+/* ===================================
+   ۳. تیک‌های پیش‌فرض
+   تمام تسک‌های ۱ تا ۸ دی تیک دارند
+=================================== */
+
+const defaultDone=[];
+
+days.forEach((day,index)=>{
+
  day[3].forEach(()=>{
-  defaultDone.push(i<8);
+
+  defaultDone.push(index<8);
+
  });
+
 });
 
 
-/* =========================
-   ۳. وضعیت برنامه
-========================= */
+/* ===================================
+   ۴. وضعیت اولیه
+=================================== */
 
-let state = {
+let state={
  done:[...defaultDone],
  expanded:days.map(()=>true)
 };
 
-let cloudReady = false;
-let saving = false;
-let pendingSave = false;
-let saveTimer = null;
+let cloudReady=false;
+let saving=false;
+let pendingSave=false;
+let saveTimer=null;
+let localChangedWhileLoading=false;
 
 
-/* =========================
-   ۴. ذخیره محلی
-========================= */
+/* ===================================
+   ۵. ذخیره محلی
+=================================== */
 
 function saveLocal(){
+
  try{
+
   localStorage.setItem(STORE_KEY,JSON.stringify(state));
+
   return true;
+
  }catch(error){
-  console.error("Local storage error:",error);
+
+  console.error("Local save error:",error);
+
   return false;
+
  }
+
 }
 
+
 function loadLocal(){
+
  try{
-  const saved = JSON.parse(localStorage.getItem(STORE_KEY)||"null");
+
+  const saved=JSON.parse(
+   localStorage.getItem(STORE_KEY)||"null"
+  );
 
   if(saved && Array.isArray(saved.done)){
-   state.done = Array.from(
+
+   state.done=Array.from(
     {length:total},
     (_,i)=>saved.done[i]===undefined
-      ? defaultDone[i]
-      : Boolean(saved.done[i])
+      ?defaultDone[i]
+      :Boolean(saved.done[i])
    );
 
    if(Array.isArray(saved.expanded)){
-    state.expanded = days.map(
+
+    state.expanded=days.map(
      (_,i)=>saved.expanded[i]!==false
     );
+
    }
+
   }
+
  }catch(error){
+
   console.error("Local load error:",error);
+
  }
+
 }
 
 
-/* =========================
-   ۵. وضعیت اتصال
-========================= */
+/* ===================================
+   ۶. وضعیت اتصال
+=================================== */
 
 function setSync(message,kind=""){
+
  document.getElementById("syncText").textContent=message;
+
  document.getElementById("syncDot").className="dot "+kind;
+
 }
 
 
-/* =========================
-   ۶. زمان‌بندی ذخیره
-========================= */
+/* ===================================
+   ۷. زمان‌بندی ذخیره
+=================================== */
 
 function scheduleSave(){
 
  saveLocal();
 
  if(!cloudReady){
-  setSync("تغییرات روی همین دستگاه ذخیره شد؛ اتصال ابری برقرار نیست.","err");
+
+  localChangedWhileLoading=true;
+
+  setSync(
+   "تغییرات روی همین دستگاه ذخیره شد؛ اتصال ابری برقرار نیست.",
+   "err"
+  );
+
   return;
+
  }
 
  setSync("در حال ذخیره تغییرات...");
 
  clearTimeout(saveTimer);
 
- saveTimer=setTimeout(()=>{
-  pushCloud();
- },650);
+ saveTimer=setTimeout(pushCloud,650);
+
 }
 
 
-/* =========================
-   ۷. ذخیره ابری
-========================= */
+/* ===================================
+   ۸. ذخیره ابری
+=================================== */
 
 async function pushCloud(){
 
  if(!cloudReady)return;
 
  if(saving){
+
   pendingSave=true;
+
   return;
+
  }
 
  saving=true;
@@ -683,23 +891,37 @@ async function pushCloud(){
    pendingSave=false;
 
    const payload={
+
     version:2,
+
     done:[...state.done],
+
     expanded:[...state.expanded]
+
    };
 
    const response=await fetch(API_URL,{
+
     method:"PUT",
+
     headers:{
+
      "Content-Type":"application/json",
+
      "X-Access-Key":ACCESS_KEY
+
     },
+
     body:JSON.stringify(payload)
+
    });
 
    if(!response.ok){
+
     const detail=await response.text();
+
     throw new Error(`HTTP ${response.status}: ${detail}`);
+
    }
 
   }while(pendingSave);
@@ -720,16 +942,21 @@ async function pushCloud(){
   saving=false;
 
   if(pendingSave){
+
    pendingSave=false;
+
    pushCloud();
+
   }
+
  }
+
 }
 
 
-/* =========================
-   ۸. بارگذاری ابری
-========================= */
+/* ===================================
+   ۹. دریافت اطلاعات ابری
+=================================== */
 
 async function loadCloud(){
 
@@ -738,15 +965,23 @@ async function loadCloud(){
  try{
 
   const response=await fetch(`${API_URL}?meta=false`,{
+
    method:"GET",
+
    headers:{
+
     "X-Access-Key":ACCESS_KEY
+
    }
+
   });
 
   if(!response.ok){
+
    const detail=await response.text();
+
    throw new Error(`HTTP ${response.status}: ${detail}`);
+
   }
 
   const data=await response.json();
@@ -754,31 +989,35 @@ async function loadCloud(){
   const record=data.record??data;
 
   if(!record || typeof record!=="object"){
+
    throw new Error("ساختار اطلاعات Bin معتبر نیست.");
+
   }
 
   /*
-    اطلاعات قبلی ممکن است فقط آرایه done داشته باشند.
-    در این حالت وضعیت قبلی حفظ و به ساختار جدید تبدیل می‌شود.
+   اگر هنگام دریافت اطلاعات کاربر تغییری ایجاد کرده باشد،
+   تغییرات جدید محلی بر اطلاعات قدیمی ابری اولویت دارند.
   */
 
-  if(Array.isArray(record.done)){
+  if(!localChangedWhileLoading){
 
-   const oldDone=record.done;
+   if(Array.isArray(record.done)){
 
-   state.done=Array.from(
-    {length:total},
-    (_,i)=>oldDone[i]===undefined
-      ?state.done[i]
-      :Boolean(oldDone[i])
-   );
+    state.done=Array.from(
+     {length:total},
+     (_,i)=>record.done[i]===undefined
+       ?defaultDone[i]
+       :Boolean(record.done[i])
+    );
+
+   }
 
    if(Array.isArray(record.expanded)){
 
     state.expanded=days.map(
      (_,i)=>record.expanded[i]===undefined
-      ?state.expanded[i]
-      :record.expanded[i]!==false
+       ?true
+       :record.expanded[i]!==false
     );
 
    }
@@ -791,15 +1030,19 @@ async function loadCloud(){
 
   render();
 
-  const needsMigration =
+  const needsMigration=
+
    !Array.isArray(record.done) ||
+
    record.done.length!==total ||
+
    !Array.isArray(record.expanded) ||
+
    record.expanded.length!==days.length;
 
-  if(needsMigration){
+  if(needsMigration || localChangedWhileLoading){
 
-   setSync("اطلاعات قبلی دریافت شد؛ در حال به‌روزرسانی...");
+   setSync("در حال هماهنگ‌سازی اطلاعات...");
 
    await pushCloud();
 
@@ -823,42 +1066,16 @@ async function loadCloud(){
   );
 
  }
-}
-
-
-/* =========================
-   ۹. محاسبه پیشرفت
-========================= */
-
-function updateProgress(){
-
- const done=state.done.filter(Boolean).length;
-
- const remaining=total-done;
-
- const percent=Math.round(done/total*100);
-
- document.getElementById("percent").textContent=fa(percent)+"٪";
-
- document.getElementById("counts").textContent=
-  `${fa(done)} از ${fa(total)} کار انجام‌شده`;
-
- document.getElementById("completed").textContent=fa(done);
-
- document.getElementById("remaining").textContent=fa(remaining);
-
- document.getElementById("total").textContent=fa(total);
-
- document.getElementById("bar").style.width=percent+"%";
 
 }
 
 
-/* =========================
+/* ===================================
    ۱۰. تقویم امتحانات
-========================= */
+=================================== */
 
 const exams=[
+
  ["۵ دی","فیزیک"],
  ["۷ دی","دینی"],
  ["۹ دی","شیمی"],
@@ -869,7 +1086,9 @@ const exams=[
  ["۲۷ دی","فارسی"],
  ["۳ بهمن","سلامت و بهداشت"],
  ["۵ بهمن","هویت اجتماعی"]
+
 ];
+
 
 function renderExams(){
 
@@ -880,12 +1099,15 @@ function renderExams(){
  exams.forEach(exam=>{
 
   const item=document.createElement("div");
+
   item.className="exam";
 
   const date=document.createElement("time");
+
   date.textContent=exam[0];
 
   const subject=document.createElement("span");
+
   subject.textContent=exam[1];
 
   item.append(date,subject);
@@ -897,9 +1119,53 @@ function renderExams(){
 }
 
 
-/* =========================
-   ۱۱. نمایش روزها
-========================= */
+/* ===================================
+   ۱۱. محاسبه پیشرفت
+=================================== */
+
+function updateProgress(){
+
+ const done=state.done.filter(Boolean).length;
+
+ const remaining=total-done;
+
+ const percent=Math.round(done/total*100);
+
+ document.getElementById("percent").textContent=
+  fa(percent)+"٪";
+
+ document.getElementById("counts").textContent=
+  `${fa(done)} از ${fa(total)} کار انجام‌شده`;
+
+ document.getElementById("completed").textContent=fa(done);
+
+ document.getElementById("remaining").textContent=fa(remaining);
+
+ document.getElementById("total").textContent=fa(total);
+
+ document.getElementById("bar").style.width=
+  percent+"%";
+
+}
+
+
+/* ===================================
+   ۱۲. دکمه باز و بسته کردن همه
+=================================== */
+
+function updateToggleButton(){
+
+ const allOpen=state.expanded.every(Boolean);
+
+ document.getElementById("toggleAll").textContent=
+  allOpen?"بستن همه":"باز کردن همه";
+
+}
+
+
+/* ===================================
+   ۱۳. نمایش برنامه روزانه
+=================================== */
 
 function render(){
 
@@ -925,6 +1191,7 @@ function render(){
 
   card.className="day"+(complete?" complete":"");
 
+
   /* سربرگ روز */
 
   const head=document.createElement("button");
@@ -945,10 +1212,13 @@ function render(){
   title.className="day-title";
 
   const date=document.createElement("span");
+
   date.textContent=day[0];
 
   const dow=document.createElement("small");
+
   dow.className="dow";
+
   dow.textContent=day[1];
 
   title.append(date,dow);
@@ -978,9 +1248,13 @@ function render(){
 
   chev.className="chev";
 
-  chev.textContent=state.expanded[dayIndex]?"⌃":"⌄";
+  chev.textContent=
+   state.expanded[dayIndex]?"⌃":"⌄";
 
   head.append(left,chev);
+
+
+  /* باز و بسته کردن روز */
 
   head.addEventListener("click",()=>{
 
@@ -1056,18 +1330,9 @@ function render(){
 }
 
 
-/* =========================
-   ۱۲. باز و بسته کردن همه
-========================= */
-
-function updateToggleButton(){
-
- const allOpen=state.expanded.every(Boolean);
-
- document.getElementById("toggleAll").textContent=
-  allOpen?"بستن همه":"باز کردن همه";
-
-}
+/* ===================================
+   ۱۴. باز و بسته کردن همه روزها
+=================================== */
 
 document.getElementById("toggleAll").addEventListener("click",()=>{
 
@@ -1082,13 +1347,13 @@ document.getElementById("toggleAll").addEventListener("click",()=>{
 });
 
 
-/* =========================
-   ۱۳. پاک کردن تیک‌ها
-========================= */
+/* ===================================
+   ۱۵. پاک کردن تمام تیک‌ها
+=================================== */
 
 document.getElementById("reset").addEventListener("click",()=>{
 
- if(confirm("همه تیک‌ها پاک شوند و برنامه از ابتدا شروع شود؟")){
+ if(confirm("همه تیک‌ها، حتی تیک‌های روزهای ۱ تا ۸، پاک شوند؟")){
 
   state.done=Array(total).fill(false);
 
@@ -1101,9 +1366,9 @@ document.getElementById("reset").addEventListener("click",()=>{
 });
 
 
-/* =========================
-   ۱۴. شروع برنامه
-========================= */
+/* ===================================
+   ۱۶. اجرای برنامه
+=================================== */
 
 loadLocal();
 
