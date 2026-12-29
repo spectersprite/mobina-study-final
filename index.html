@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دفتر برنامه‌ریزی مبینا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --pink:#ed9fbd;
+ --pink-dark:#d8759d;
+ --pink-light:#fff0f6;
+ --purple:#aa9ad8;
+ --purple-light:#f3efff;
+ --ink:#51465c;
+ --muted:#9a8da4;
+ --white:#fff;
+ --green:#77b99c;
+ --shadow:0 12px 35px rgba(175,133,166,.12);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:linear-gradient(145deg,#fff5f9,#f7f3ff);
+ color:var(--ink);
+ font-family:'Vazirmatn',sans-serif;
+ padding:22px 14px 50px;
+}
+.container{max-width:950px;margin:auto}
+header{
+ text-align:center;
+ padding:32px 15px 25px;
+ background:rgba(255,255,255,.75);
+ border:1px solid white;
+ border-radius:28px;
+ box-shadow:var(--shadow);
+ margin-bottom:18px;
+}
+.eyebrow{font-size:12px;color:var(--pink-dark);letter-spacing:2px}
+h1{font-size:29px;margin:8px 0 3px;color:#b96f97}
+.subtitle{font-size:13px;color:var(--muted)}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin:18px 0;
+}
+.stat{
+ background:white;
+ border-radius:19px;
+ padding:16px 8px;
+ text-align:center;
+ box-shadow:var(--shadow);
+}
+.stat strong{display:block;font-size:23px;color:var(--pink-dark)}
+.stat span{font-size:11px;color:var(--muted)}
+.panel{
+ background:rgba(255,255,255,.82);
+ border:1px solid white;
+ border-radius:24px;
+ padding:20px;
+ margin-bottom:17px;
+ box-shadow:var(--shadow);
+}
+.section-title{
+ font-size:16px;
+ font-weight:800;
+ margin:0 0 15px;
+ color:#a66e9b;
+}
+.progress-track{
+ height:12px;
+ border-radius:20px;
+ background:#f4eaf2;
+ overflow:hidden;
+}
+.progress-fill{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#e99cba,#b5a2e3);
+ border-radius:20px;
+ transition:.3s;
+}
+.progress-caption{
+ display:flex;
+ justify-content:space-between;
+ font-size:12px;
+ color:var(--muted);
+ margin-top:9px;
+}
+.exam-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+ gap:9px;
+}
+.exam{
+ background:var(--pink-light);
+ border:1px solid #f8dce8;
+ border-radius:15px;
+ padding:11px;
+}
+.exam:nth-child(even){background:var(--purple-light);border-color:#e8e0fa}
+.exam .date{font-size:11px;color:var(--pink-dark)}
+.exam .name{font-size:13px;font-weight:700;margin-top:3px}
+.day{
+ border:1px solid #f0e5ef;
+ border-radius:18px;
+ margin-bottom:11px;
+ overflow:hidden;
+ background:white;
+}
+.day-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:14px 15px;
+ cursor:pointer;
+}
+.day-head:hover{background:#fff8fb}
+.day-name{font-weight:800;font-size:14px}
+.day-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.day-count{
+ background:var(--pink-light);
+ color:var(--pink-dark);
+ border-radius:30px;
+ padding:5px 10px;
+ font-size:11px;
+ white-space:nowrap;
+}
+.tasks{
+ display:none;
+ padding:0 15px 14px;
+}
+.day.open .tasks{display:block}
+.task{
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ padding:10px 5px;
+ border-top:1px solid #f6eef4;
+ font-size:13px;
+ line-height:1.9;
+}
+.task input{
+ appearance:none;
+ width:19px;
+ height:19px;
+ min-width:19px;
+ margin-top:3px;
+ border:1.7px solid #e6a5c1;
+ border-radius:6px;
+ cursor:pointer;
+ background:white;
+}
+.task input:checked{
+ background:var(--pink-dark);
+ border-color:var(--pink-dark);
+}
+.task input:checked:after{
+ content:"✓";
+ color:white;
+ display:block;
+ text-align:center;
+ line-height:16px;
+ font-size:13px;
+}
+.task.done span{
+ text-decoration:line-through;
+ color:#b9adb9;
+}
+.exam-day{
+ color:#c36e9a;
+ font-weight:700;
+}
+.actions{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-top:15px;
+}
+button{
+ border:0;
+ border-radius:13px;
+ padding:10px 15px;
+ font-family:inherit;
+ font-size:12px;
+ cursor:pointer;
+}
+.primary{background:#e99cba;color:white}
+.secondary{background:#f1eafb;color:#8f79bd}
+.status{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:13px;
+}
+.status:before{
+ content:"";
+ display:inline-block;
+ width:8px;height:8px;
+ border-radius:50%;
+ background:#bbb;
+ margin-left:6px;
+}
+.status.online:before{background:#75bd9c}
+.status.offline:before{background:#e58b9b}
+footer{text-align:center;font-size:11px;color:#b5a5b6;padding:20px}
+@media(max-width:500px){
+ h1{font-size:24px}
+ .panel{padding:15px}
+ .stats{gap:7px}
+ .stat{padding:12px 5px}
+ .stat strong{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="eyebrow">MY LITTLE STUDY DIARY</div>
+ <h1>دفتر برنامه‌ریزی مبینا</h1>
+ <div class="subtitle">قدم به قدم تا رسیدن به هدف‌هات</div>
+</header>
+
+<div class="stats">
+ <div class="stat"><strong id="total">۰</strong><span>کل فعالیت‌ها</span></div>
+ <div class="stat"><strong id="completed">۰</strong><span>انجام‌شده</span></div>
+ <div class="stat"><strong id="remaining">۰</strong><span>باقی‌مانده</span></div>
+</div>
+
+<section class="panel">
+ <h2 class="section-title">پیشرفت من</h2>
+ <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+ <div class="progress-caption">
+  <span>میزان پیشرفت</span>
+  <strong id="percent">۰٪</strong>
+ </div>
+</section>
+
+<section class="panel">
+ <h2 class="section-title">تقویم امتحانات</h2>
+ <div class="exam-grid" id="exams"></div>
+</section>
+
+<section class="panel">
+ <h2 class="section-title">برنامه روزانه</h2>
+ <div id="days"></div>
+ <div class="actions">
+  <button class="secondary" onclick="toggleAll(true)">باز کردن همه روزها</button>
+  <button class="secondary" onclick="toggleAll(false)">بستن همه روزها</button>
+  <button class="primary" onclick="resetAll()">شروع مجدد</button>
+ </div>
+ <div class="status" id="status">در حال اتصال به فضای ذخیره‌سازی...</div>
+</section>
+
+<footer>Made with love for Mobina ♡</footer>
+</div>
+
+<script>
+const BIN_ID = "6b2a644d27a63f3294d3a036";
+
+// کلید جدید JSONBin با مجوز Read و Update را اینجا قرار بده.
+const ACCESS_KEY = "$2a$10$EdD1Tb2fCrYeGJ2yGfclLeYEzNveoogK/6/gGTlYwaK0Sb8DcharG";
+
+const API = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+
+const exams = [
+ ["۵ دی","فیزیک"],
+ ["۷ دی","دینی"],
+ ["۹ دی","شیمی"],
+ ["۱۲ دی","ریاضی"],
+ ["۱۴ دی","عربی"],
+ ["۱۹ دی","زیست‌شناسی"],
+ ["۲۱ دی","زبان انگلیسی"],
+ ["۲۷ دی","فارسی"],
+ ["۳ بهمن","سلامت و بهداشت"],
+ ["۵ بهمن","هویت اجتماعی"]
+];
+
+const schedule = [
+{date:"۱ دی",tasks:["مطالعه فیزیک — فصل اول","حل تمرین‌های فیزیک","مرور درس دینی"]},
+{date:"۲ دی",tasks:["مطالعه فیزیک — فصل دوم","حل نمونه سؤال فیزیک","مرور نکات مهم فیزیک"]},
+{date:"۳ دی",tasks:["مرور کامل فصل اول و دوم فیزیک","حل نمونه سؤال امتحانی فیزیک","مرور دینی"]},
+{date:"۴ دی",tasks:["جمع‌بندی نهایی فیزیک","مرور فرمول‌ها و نکات","آمادگی برای امتحان فردا"]},
+{date:"۵ دی",tasks:["امتحان فیزیک","استراحت بعد از امتحان"]},
+{date:"۶ دی",tasks:["مرور دینی","مطالعه نکات مهم دینی","حل سؤال تشریحی دینی"]},
+{date:"۷ دی",tasks:["امتحان دینی","شروع مطالعه شیمی — فصل اول"]},
+{date:"۸ دی",tasks:["مطالعه شیمی — فصل دوم","حل تمرین شیمی","مرور نکات فصل اول و دوم"]},
+{date:"۹ دی",tasks:["مرور نهایی شیمی","حل نمونه سؤال شیمی","امتحان شیمی"]},
+{date:"۱۰ دی",tasks:["مطالعه ریاضی — درس سوم","حل تمرین‌های درس سوم","مرور درس‌های قبلی ریاضی"]},
+{date:"۱۱ دی",tasks:["مطالعه ریاضی — درس چهارم","حل تمرین‌های درس چهارم","مرور درس سوم و چهارم"]},
+{date:"۱۲ دی",tasks:["مرور فرمول‌ها و نکات ریاضی","حل نمونه سؤال امتحانی","امتحان ریاضی"]},
+{date:"۱۳ دی",tasks:["مطالعه زیست — فصل اول","خلاصه‌نویسی فصل اول","مرور نکات مهم"]},
+{date:"۱۴ دی",tasks:["امتحان عربی","مطالعه زیست — فصل دوم"]},
+{date:"۱۵ دی",tasks:["مطالعه زیست — فصل سوم","خلاصه‌نویسی فصل سوم","مرور فصل اول و دوم"]},
+{date:"۱۶ دی",tasks:["مطالعه زیست — فصل چهارم","حل سؤال از فصل‌های قبلی","مرور نکات مهم"]},
+{date:"۱۷ دی",tasks:["مطالعه زیست — فصل پنجم","خلاصه‌نویسی فصل پنجم","مرور فصل چهارم و پنجم"]},
+{date:"۱۸ دی",tasks:["مرور فصل‌های اول تا پنجم زیست","حل نمونه سؤال زیست","جمع‌بندی نکات دشوار"]},
+{date:"۱۹ دی",tasks:["مرور سریع زیست","امتحان زیست"]},
+{date:"۲۰ دی",tasks:["استراحت و جبران کارهای عقب‌مانده","آشنایی با مباحث سلامت و بهداشت"]},
+{date:"۲۱ دی",tasks:["امتحان زبان انگلیسی","مطالعه سلامت و بهداشت — بخش اول"]},
+{date:"۲۲ دی",tasks:["مطالعه سلامت و بهداشت — بخش دوم","مطالعه هویت اجتماعی — بخش اول"]},
+{date:"۲۳ دی",tasks:["مطالعه سلامت و بهداشت — بخش سوم","مطالعه هویت اجتماعی — بخش دوم"]},
+{date:"۲۴ دی",tasks:["مرور بخش‌های قبلی سلامت","مطالعه هویت اجتماعی — بخش سوم"]},
+{date:"۲۵ دی",tasks:["حل سؤال سلامت و بهداشت","مرور هویت اجتماعی"]},
+{date:"۲۶ دی",tasks:["جمع‌بندی فارسی","مرور سلامت و بهداشت","مرور هویت اجتماعی"]},
+{date:"۲۷ دی",tasks:["امتحان فارسی","مرور سلامت و بهداشت"]},
+{date:"۲۸ دی",tasks:["مطالعه و مرور سلامت و بهداشت","مطالعه هویت اجتماعی"]},
+{date:"۲۹ دی",tasks:["حل نمونه سؤال سلامت و بهداشت","حل سؤال هویت اجتماعی"]},
+{date:"۳۰ دی",tasks:["مرور کامل سلامت و بهداشت","مرور کامل هویت اجتماعی"]},
+{date:"۱ بهمن",tasks:["جمع‌بندی سلامت و بهداشت","مرور نکات مهم هویت اجتماعی"]},
+{date:"۲ بهمن",tasks:["حل نمونه سؤال سلامت و بهداشت","مرور نهایی سلامت و بهداشت"]},
+{date:"۳ بهمن",tasks:["امتحان سلامت و بهداشت","مرور هویت اجتماعی"]},
+{date:"۴ بهمن",tasks:["جمع‌بندی نهایی هویت اجتماعی","حل نمونه سؤال هویت اجتماعی"]}
+];
+
+let done = [];
+let saving = false;
+let saveTimer;
+
+const $ = id => document.getElementById(id);
+const fa = n => Number(n).toLocaleString("fa-IR");
+
+function totalTasks(){
+ return schedule.reduce((sum,day)=>sum+day.tasks.length,0);
+}
+
+function renderExams(){
+ $("exams").innerHTML = exams.map(e=>`
+ <div class="exam">
+  <div class="date">${e[0]}</div>
+  <div class="name">${e[1]}</div>
+ </div>`).join("");
+}
+
+function renderDays(){
+ let index=0;
+ $("days").innerHTML=schedule.map((day,i)=>{
+  const start=index;
+  index+=day.tasks.length;
+  const count=done.slice(start,index).filter(Boolean).length;
+  return `
+  <div class="day ${i<8?'open':''}" id="day${i}">
+   <div class="day-head" onclick="toggleDay(${i})">
+    <div>
+     <div class="day-name">${day.date}</div>
+     <div class="day-meta">${day.tasks.length} فعالیت برنامه‌ریزی‌شده</div>
+    </div>
+    <div class="day-count" id="count${i}">${fa(count)} از ${fa(day.tasks.length)}</div>
+   </div>
+   <div class="tasks">
+    ${day.tasks.map((task,j)=>`
+     <label class="task ${done[start+j]?'done':''}">
+      <input type="checkbox" ${done[start+j]?'checked':''}
+       onchange="changeTask(${start+j},this.checked)">
+      <span>${task}</span>
+     </label>`).join("")}
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function updateStats(){
+ const total=totalTasks();
+ const completed=done.filter(Boolean).length;
+ const percent=total?Math.round(completed/total*100):0;
+ $("total").textContent=fa(total);
+ $("completed").textContent=fa(completed);
+ $("remaining").textContent=fa(total-completed);
+ $("percent").textContent=fa(percent)+"٪";
+ $("progress").style.width=percent+"%";
+
+ let index=0;
+ schedule.forEach((day,i)=>{
+  const count=done.slice(index,index+day.tasks.length).filter(Boolean).length;
+  const el=$("count"+i);
+  if(el)el.textContent=`${fa(count)} از ${fa(day.tasks.length)}`;
+  index+=day.tasks.length;
+ });
+}
+
+function toggleDay(i){
+ $("day"+i).classList.toggle("open");
+}
+
+function toggleAll(open){
+ document.querySelectorAll(".day").forEach(el=>{
+  el.classList.toggle("open",open);
+ });
+}
+
+function changeTask(index,value){
+ done[index]=value;
+ const all=document.querySelectorAll(".task");
+ all[index].classList.toggle("done",value);
+ updateStats();
+ saveLater();
+}
+
+function resetAll(){
+ if(!confirm("مطمئنی می‌خوای تمام تیک‌ها پاک بشن؟"))return;
+ done=Array(totalTasks()).fill(false);
+ renderDays();
+ updateStats();
+ saveLater();
+}
+
+function setStatus(message,type=""){
+ $("status").textContent=message;
+ $("status").className="status "+type;
+}
+
+function defaultData(){
+ let arr=Array(totalTasks()).fill(false);
+ let firstEight=schedule.slice(0,8).reduce((s,d)=>s+d.tasks.length,0);
+ for(let i=0;i<firstEight;i++)arr[i]=true;
+ return arr;
+}
+
+async function loadCloud(){
+ if(ACCESS_KEY==="PASTE_YOUR_NEW_ACCESS_KEY_HERE"){
+  done=defaultData();
+  renderDays();
+  updateStats();
+  setStatus("کلید اتصال را در کد وارد نکرده‌ای.","offline");
+  return;
+ }
+
+ try{
+  setStatus("در حال دریافت اطلاعات...");
+  const response=await fetch(API+"?meta=false",{
+   method:"GET",
+   headers:{"X-Access-Key":ACCESS_KEY}
+  });
+
+  if(!response.ok)throw new Error("HTTP "+response.status);
+
+  const data=await response.json();
+
+  if(data.version===2 && Array.isArray(data.done) &&
+     data.done.length===totalTasks()){
+    done=data.done.map(Boolean);
+  }else{
+    done=defaultData();
+    await saveCloud();
+  }
+
+  renderDays();
+  updateStats();
+  setStatus("اطلاعات با موفقیت دریافت شد.","online");
+ }catch(error){
+  done=defaultData();
+  renderDays();
+  updateStats();
+  setStatus("خطا در اتصال: "+error.message,"offline");
+ }
+}
+
+function saveLater(){
+ clearTimeout(saveTimer);
+ setStatus("تغییرات در انتظار ذخیره‌سازی...");
+ saveTimer=setTimeout(saveCloud,800);
+}
+
+async function saveCloud(){
+ if(ACCESS_KEY==="PASTE_YOUR_NEW_ACCESS_KEY_HERE"){
+  setStatus("برای ذخیره آنلاین، Access Key را وارد کن.","offline");
+  return;
+ }
+ if(saving)return;
+ saving=true;
+ try{
+  const response=await fetch(API,{
+   method:"PUT",
+   headers:{
+    "Content-Type":"application/json",
+    "X-Access-Key":ACCESS_KEY
+   },
+   body:JSON.stringify({
+    version:2,
+    done:done
+   })
+  });
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  setStatus("ذخیره شد؛ اطلاعات روی فضای ابری ثبت شدند.","online");
+ }catch(error){
+  setStatus("ذخیره ناموفق بود: "+error.message,"offline");
+ }finally{
+  saving=false;
+ }
+}
+
+renderExams();
+done=defaultData();
+renderDays();
+updateStats();
+loadCloud();
+</script>
+</body>
+</html>
