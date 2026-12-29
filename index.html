@@ -174,9 +174,25 @@ main{max-width:780px;margin:auto}
 
 <script>
 /* تنظیمات JSONBin */
-const BIN_ID = "6b2a644d27a63f3294d3a036";
-const ACCESS_KEY = "$2a$10$T3c8BV2YLY8SC4qA21S/tOqm.z6WF671tnCWCvxWH44zqPCMkRbky";
-const API = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+const total=days.reduce((n,d)=>n+d.tasks.length,0);
+const STORE_KEY="mobina-study-diary-v1";
+const BIN_ID="6b2a644d27a63f3294d3a036";
+const ACCESS_KEY="$2a$10$EdD1Tb2fCrYeGJ2yGfclLeYEzNveoogK/6/gGTlYwaK0Sb8DcharG";
+const API_URL=`https://api.jsonbin.io/v3/b/${BIN_ID}`;
+const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
+let state={done:Array(total).fill(false),expanded:days.map(()=>true)};
+let cloudReady=false,saveTimer=null,saving=false,pendingSave=false;
+const statusEl=()=>document.getElementById("syncStatus");
+function setSyncStatus(message,color){const el=statusEl();if(el){el.textContent=message;if(color)el.style.color=color;}}
+try{
+ const saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
+ if(saved && Array.isArray(saved.done)){
+   state.done=Array.from({length:total},(_,i)=>Boolean(saved.done[i]));
+   if(Array.isArray(saved.expanded)) state.expanded=Array.from({length:days.length},(_,i)=>saved.expanded[i]!==false);
+ }
+}catch(e){}
+function saveLocal(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+function scheduleCloudSave(){
 
 /* برنامه روزانه */
 const days = [
