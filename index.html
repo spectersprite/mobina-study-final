@@ -47,67 +47,202 @@ main{max-width:780px;margin:auto}
 }
 .panel h2{font-size:17px;margin:0 0 15px;color:var(--deep)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{background:#fff2f8;border-radius:15px;padding:12px 5px;text-align:center}
+.stat{
+ background:#fff2f8;
+ border-radius:15px;
+ padding:12px 5px;
+ text-align:center;
+}
 .stat:nth-child(2){background:#f5f0ff}
 .stat:nth-child(3){background:#fff6ec}
 .stat strong{display:block;font-size:23px;color:#b44f85}
 .stat span{font-size:11px;color:var(--muted)}
-.progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.progress-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:10px;
+}
 .percent{font-size:25px;font-weight:bold;color:#b44f85}
-.track{height:11px;background:#f4e5ed;border-radius:99px;overflow:hidden}
-.bar{height:100%;width:0;background:linear-gradient(90deg,#d77eaa,#b59bdc);border-radius:99px;transition:width .25s}
-.exams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.exam{display:flex;align-items:center;gap:8px;background:#fff3f8;border-radius:12px;padding:9px;font-size:12px}
-.exam time{background:#f3d9e8;color:#985078;border-radius:8px;padding:5px 7px;white-space:nowrap;font-weight:bold}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:19px 2px 10px}
+.track{
+ height:11px;
+ background:#f4e5ed;
+ border-radius:99px;
+ overflow:hidden;
+}
+.bar{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#d77eaa,#b59bdc);
+ border-radius:99px;
+ transition:width .25s;
+}
+.exams{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+}
+.exam{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ background:#fff3f8;
+ border-radius:12px;
+ padding:9px;
+ font-size:12px;
+}
+.exam time{
+ background:#f3d9e8;
+ color:#985078;
+ border-radius:8px;
+ padding:5px 7px;
+ white-space:nowrap;
+ font-weight:bold;
+}
+.toolbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin:19px 2px 10px;
+}
 .toolbar h2{margin:0;color:var(--deep);font-size:19px}
 .btn{
- border:1px solid #e8c8d9;background:#fff;color:#995879;
- border-radius:12px;padding:9px 12px;font:inherit;font-size:12px;cursor:pointer
+ border:1px solid #e8c8d9;
+ background:#fff;
+ color:#995879;
+ border-radius:12px;
+ padding:9px 12px;
+ font:inherit;
+ font-size:12px;
+ cursor:pointer;
 }
 .btn:hover{background:#fff0f7}
 .day{
- background:white;border:1px solid var(--line);
- border-radius:18px;margin:9px 0;overflow:hidden;
- box-shadow:0 4px 13px #b88ba40d
+ background:white;
+ border:1px solid var(--line);
+ border-radius:18px;
+ margin:9px 0;
+ overflow:hidden;
+ box-shadow:0 4px 13px #b88ba40d;
 }
 .day-head{
- width:100%;border:0;background:transparent;padding:14px 15px;
- display:flex;align-items:center;justify-content:space-between;
- text-align:right;cursor:pointer;color:inherit;font:inherit
+ width:100%;
+ border:0;
+ background:transparent;
+ padding:14px 15px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ text-align:right;
+ cursor:pointer;
+ color:inherit;
+ font:inherit;
 }
-.day-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-weight:bold;color:#925078}
+.day-title{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ flex-wrap:wrap;
+ font-weight:bold;
+ color:#925078;
+}
 .dow{font-size:11px;color:#aa8b9d;font-weight:normal}
-.examtag{font-size:10px;background:#e6f4eb;color:#43835d;padding:5px 8px;border-radius:99px}
-.day-meta{display:block;color:#a28a98;font-size:10px;margin-top:6px}
+.examtag{
+ font-size:10px;
+ background:#e6f4eb;
+ color:#43835d;
+ padding:5px 8px;
+ border-radius:99px;
+}
+.day-meta{
+ display:block;
+ color:#a28a98;
+ font-size:10px;
+ margin-top:6px;
+}
 .chev{color:#b8799d;font-size:18px}
-.tasks{border-top:1px solid #f4e5ed;padding:9px 15px 13px}
+.tasks{
+ border-top:1px solid #f4e5ed;
+ padding:9px 15px 13px;
+}
 .task{
- display:flex;align-items:flex-start;gap:10px;padding:10px 2px;
- border-bottom:1px solid #f8eff4;font-size:13px;line-height:1.8;cursor:pointer
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ padding:10px 2px;
+ border-bottom:1px solid #f8eff4;
+ font-size:13px;
+ line-height:1.8;
+ cursor:pointer;
 }
 .task:last-child{border-bottom:0}
 .task input{
- appearance:none;flex:0 0 19px;width:19px;height:19px;
- border:1.7px solid #d9a8c3;border-radius:6px;
- margin:2px 0 0;cursor:pointer;background:#fff
+ appearance:none;
+ flex:0 0 19px;
+ width:19px;
+ height:19px;
+ border:1.7px solid #d9a8c3;
+ border-radius:6px;
+ margin:2px 0 0;
+ cursor:pointer;
+ background:#fff;
+ position:relative;
 }
-.task input:checked{background:#d77eaa;border-color:#d77eaa;position:relative}
+.task input:checked{
+ background:#d77eaa;
+ border-color:#d77eaa;
+}
 .task input:checked:after{
- content:"✓";color:white;position:absolute;inset:-1px 0 0;
- text-align:center;font-size:14px;font-weight:bold
+ content:"✓";
+ color:white;
+ position:absolute;
+ inset:-1px 0 0;
+ text-align:center;
+ font-size:14px;
+ font-weight:bold;
 }
-.task.done span{color:#b09aa7;text-decoration:line-through}
+.task.done span{
+ color:#b09aa7;
+ text-decoration:line-through;
+}
 .day.complete{border-color:#d9c8e8}
 .day.complete .day-title:after{
- content:"✓";font-size:11px;background:#eee7f7;color:#8e73b8;
- border-radius:50%;width:19px;height:19px;display:inline-grid;place-items:center
+ content:"✓";
+ font-size:11px;
+ background:#eee7f7;
+ color:#8e73b8;
+ border-radius:50%;
+ width:19px;
+ height:19px;
+ display:inline-grid;
+ place-items:center;
 }
-.footer{text-align:center;color:#b18b9f;font-size:11px;padding:20px 5px}
-.sync{display:flex;align-items:center;gap:8px;font-size:11px;color:#96788a;margin-top:12px}
-.dot{width:8px;height:8px;border-radius:50%;background:#c9a9bb;border-radius:50%}
+.footer{
+ text-align:center;
+ color:#b18b9f;
+ font-size:11px;
+ padding:20px 5px;
+}
+.sync{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ font-size:11px;
+ color:#96788a;
+ margin-top:12px;
+}
+.dot{
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#c9a9bb;
+ flex-shrink:0;
+}
 .dot.ok{background:#55a879}
 .dot.err{background:#d16e77}
+
 @media(max-width:480px){
  body{padding:12px 9px 35px}
  .hero h1{font-size:23px}
@@ -133,16 +268,29 @@ main{max-width:780px;margin:auto}
 
 <section class="panel">
  <h2>آمار پیشرفت من</h2>
+
  <div class="progress-head">
   <span class="percent" id="percent">۰٪</span>
   <span id="counts" style="font-size:12px;color:#987d8e">۰ از ۰ کار</span>
  </div>
- <div class="track"><div class="bar" id="bar"></div></div>
+
+ <div class="track">
+  <div class="bar" id="bar"></div>
+ </div>
 
  <div class="stats" style="margin-top:14px">
-  <div class="stat"><strong id="completed">۰</strong><span>انجام‌شده</span></div>
-  <div class="stat"><strong id="remaining">۰</strong><span>باقی‌مانده</span></div>
-  <div class="stat"><strong id="total">۰</strong><span>کل کارها</span></div>
+  <div class="stat">
+   <strong id="completed">۰</strong>
+   <span>انجام‌شده</span>
+  </div>
+  <div class="stat">
+   <strong id="remaining">۰</strong>
+   <span>باقی‌مانده</span>
+  </div>
+  <div class="stat">
+   <strong id="total">۰</strong>
+   <span>کل کارها</span>
+  </div>
  </div>
 
  <div class="sync">
@@ -173,45 +321,32 @@ main{max-width:780px;margin:auto}
 </main>
 
 <script>
-/* تنظیمات JSONBin */
-const total=days.reduce((n,d)=>n+d.tasks.length,0);
-const STORE_KEY="mobina-study-diary-v1";
-const BIN_ID="6b2a644d27a63f3294d3a036";
-const ACCESS_KEY="$2a$10$EdD1Tb2fCrYeGJ2yGfclLeYEzNveoogK/6/gGTlYwaK0Sb8DcharG";
-const API_URL=`https://api.jsonbin.io/v3/b/${BIN_ID}`;
-const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
-let state={done:Array(total).fill(false),expanded:days.map(()=>true)};
-let cloudReady=false,saveTimer=null,saving=false,pendingSave=false;
-const statusEl=()=>document.getElementById("syncStatus");
-function setSyncStatus(message,color){const el=statusEl();if(el){el.textContent=message;if(color)el.style.color=color;}}
-try{
- const saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
- if(saved && Array.isArray(saved.done)){
-   state.done=Array.from({length:total},(_,i)=>Boolean(saved.done[i]));
-   if(Array.isArray(saved.expanded)) state.expanded=Array.from({length:days.length},(_,i)=>saved.expanded[i]!==false);
- }
-}catch(e){}
-function saveLocal(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
-function scheduleCloudSave(){
 
-/* برنامه روزانه */
+/* =========================
+   ۱. برنامه روزانه
+========================= */
+
 const days = [
+
 ["۱ دی","سه‌شنبه",null,[
 "فیزیک فصل دوم، بخش اول — مطالعه",
 "فیزیک فصل دوم، بخش دوم — مطالعه"
 ]],
+
 ["۲ دی","چهارشنبه",null,[
 "فیزیک فصل دوم، بخش سوم — مطالعه",
 "فیزیک فصل دوم، بخش سوم (بخش پایانی) — مطالعه",
 "فیزیک فصل دوم، سؤالات آخر فصل — حل تمرین",
 "شیمی فصل اول، بخش اول — مطالعه"
 ]],
+
 ["۳ دی","پنجشنبه",null,[
 "شیمی فصل اول، بخش دوم — مطالعه",
 "شیمی فصل اول، بخش سوم (بخش پایانی) — مطالعه",
 "فیزیک فصل اول، نمونه‌سؤال — حل تمرین",
 "شیمی فصل اول، سؤالات آخر فصل — حل تمرین"
 ]],
+
 ["۴ دی","جمعه",null,[
 "شیمی فصل دوم، بخش اول — مطالعه",
 "فیزیک فصل دوم، نمونه‌سؤال — حل تمرین",
@@ -219,30 +354,35 @@ const days = [
 "فیزیک فصل اول و دوم، نمونه‌سؤال — حل تمرین (پارت ۱)",
 "فیزیک فصل اول و دوم، نمونه‌سؤال — حل تمرین (پارت ۲)"
 ]],
+
 ["۵ دی","شنبه","امتحان فیزیک",[
 "فیزیک فصل اول و دوم — مرور و تمرین نهایی",
 "شرکت در امتحان فیزیک",
 "شیمی فصل دوم، بخش دوم — مطالعه",
 "شیمی فصل دوم، بخش سوم (بخش پایانی) — تمرین"
 ]],
+
 ["۶ دی","یکشنبه",null,[
 "شیمی فصل دوم، سؤالات آخر فصل — حل تمرین",
 "شیمی فصل اول و دوم — مرور",
 "دینی، بخش اول — مطالعه",
 "دینی، بخش دوم (بخش پایانی) — مطالعه"
 ]],
+
 ["۷ دی","دوشنبه","امتحان دینی",[
 "دینی — مرور و آمادگی امتحان",
 "شرکت در امتحان دینی",
 "ریاضی، درس اول — مطالعه و حل تمرین",
 "ریاضی، درس دوم — مطالعه و حل تمرین"
 ]],
+
 ["۸ دی","سه‌شنبه",null,[
 "ریاضی درس اول و دوم — نمونه‌سؤال و حل تمرین",
 "شیمی فصل اول و دوم — مرور",
 "شیمی فصل اول و دوم — نمونه‌سؤال (پارت ۱)",
 "شیمی فصل اول و دوم — نمونه‌سؤال (پارت ۲)"
 ]],
+
 ["۹ دی","چهارشنبه","امتحان شیمی",[
 "شیمی فصل اول و دوم — مرور کامل",
 "حل نمونه‌سؤالات فصل اول",
@@ -250,349 +390,730 @@ const days = [
 "مرور نکات مهم و رفع اشکال",
 "شرکت در امتحان شیمی"
 ]],
+
 ["۱۰ دی","پنجشنبه",null,[
 "ریاضی، درس سوم — مطالعه و حل تمرین",
 "ریاضی، درس چهارم — مطالعه و حل تمرین",
 "حل تمرین درس سوم و چهارم",
 "مرور ریاضی درس اول و دوم"
 ]],
+
 ["۱۱ دی","جمعه",null,[
 "ریاضی درس اول و دوم — مرور",
 "ریاضی درس سوم و چهارم — مرور",
 "حل نمونه‌سؤالات جامع ریاضی",
 "آزمون شبیه‌سازی‌شده و رفع اشکال"
 ]],
+
 ["۱۲ دی","شنبه","امتحان ریاضی",[
 "مرور فرمول‌ها و نکات چهار درس",
 "حل نمونه‌سؤالات منتخب",
 "بررسی اشتباهات و رفع اشکال",
 "شرکت در امتحان ریاضی"
 ]],
+
 ["۱۳ دی","یکشنبه",null,[
 "زیست فصل اول — مطالعه",
 "زیست فصل اول — مرور و پرسش از خود",
 "زیست فصل دوم — مطالعه"
 ]],
+
 ["۱۴ دی","دوشنبه","امتحان عربی",[
 "زیست فصل دوم — مرور و تمرین",
 "زیست فصل سوم — مطالعه",
 "زیست فصل سوم — مرور و پرسش از خود",
 "شرکت در امتحان عربی"
 ]],
+
 ["۱۵ دی","سه‌شنبه",null,[
 "زیست فصل چهارم — مطالعه",
 "زیست فصل چهارم — مرور و تمرین",
 "مرور زیست فصل اول و دوم"
 ]],
+
 ["۱۶ دی","چهارشنبه",null,[
 "زیست فصل پنجم — مطالعه",
 "زیست فصل پنجم — مرور و تمرین",
 "مرور زیست فصل سوم و چهارم"
 ]],
+
 ["۱۷ دی","پنجشنبه",null,[
 "زیست فصل اول و دوم — مرور",
 "زیست فصل سوم و چهارم — مرور",
 "زیست فصل پنجم — مرور",
 "حل سؤالات ترکیبی زیست"
 ]],
+
 ["۱۸ دی","جمعه",null,[
 "حل نمونه‌سؤالات جامع زیست",
 "بررسی پاسخ‌ها و رفع اشکال",
 "مرور نکات مهم پنج فصل",
 "آزمون جمع‌بندی زیست"
 ]],
+
 ["۱۹ دی","شنبه","امتحان زیست",[
 "شرکت در امتحان زیست"
 ]],
+
 ["۲۰ دی","یکشنبه",null,[
 "استراحت",
 "بررسی وضعیت درس‌ها و کارهای باقی‌مانده",
 "شروع مطالعه سلامت و بهداشت"
 ]],
+
 ["۲۱ دی","دوشنبه","امتحان زبان",[
 "شرکت در امتحان زبان"
 ]],
+
 ["۲۲ دی","سه‌شنبه",null,[
 "سلامت و بهداشت، بخش اول — مطالعه",
 "سلامت و بهداشت، بخش دوم — مطالعه",
 "مرور بخش اول و دوم سلامت و بهداشت"
 ]],
+
 ["۲۳ دی","چهارشنبه",null,[
 "هویت اجتماعی، بخش اول — مطالعه",
 "هویت اجتماعی، بخش دوم — مطالعه",
 "مرور بخش اول و دوم هویت اجتماعی"
 ]],
+
 ["۲۴ دی","پنجشنبه",null,[
 "سلامت و بهداشت، بخش سوم — مطالعه",
 "سلامت و بهداشت، بخش چهارم — مطالعه",
 "مرور بخش‌های قبلی"
 ]],
+
 ["۲۵ دی","جمعه",null,[
 "هویت اجتماعی، بخش سوم — مطالعه",
 "هویت اجتماعی، بخش چهارم — مطالعه",
 "مرور بخش‌های قبلی"
 ]],
+
 ["۲۶ دی","شنبه",null,[
 "مرور کلی سلامت و بهداشت",
 "مرور کلی هویت اجتماعی",
 "رفع اشکال و تکمیل مطالب نخوانده"
 ]],
+
 ["۲۷ دی","یکشنبه","امتحان فارسی",[
 "شرکت در امتحان فارسی"
 ]],
+
 ["۲۸ دی","دوشنبه",null,[
 "سلامت و بهداشت، مطالعه بخش‌های باقی‌مانده",
 "مرور بخش اول و دوم",
 "حل نمونه‌سؤالات",
 "رفع اشکال"
 ]],
+
 ["۲۹ دی","سه‌شنبه",null,[
 "هویت اجتماعی، مطالعه بخش‌های باقی‌مانده",
 "مرور بخش اول و دوم",
 "حل نمونه‌سؤالات",
 "رفع اشکال"
 ]],
+
 ["۳۰ دی","چهارشنبه",null,[
 "سلامت و بهداشت — مرور کامل",
 "سلامت و بهداشت — نمونه‌سؤال",
 "هویت اجتماعی — مرور کامل",
 "هویت اجتماعی — نمونه‌سؤال"
 ]],
+
 ["۱ بهمن","پنجشنبه",null,[
 "سلامت و بهداشت — مرور کامل مطالب",
 "حل نمونه‌سؤالات سلامت و بهداشت",
 "بررسی نکات فراموش‌شده",
 "آزمون شبیه‌سازی‌شده"
 ]],
+
 ["۲ بهمن","جمعه",null,[
 "هویت اجتماعی — مرور کامل مطالب",
 "حل نمونه‌سؤالات هویت اجتماعی",
 "بررسی نکات فراموش‌شده",
 "آزمون شبیه‌سازی‌شده"
 ]],
+
 ["۳ بهمن","شنبه","امتحان سلامت و بهداشت",[
 "شرکت در امتحان سلامت و بهداشت",
 "مرور مختصر هویت اجتماعی",
 "مرور نکات دشوار هویت اجتماعی"
 ]],
+
 ["۴ بهمن","یکشنبه",null,[
 "هویت اجتماعی — مرور کامل",
 "مرور نکات مهم و تعاریف",
 "حل نمونه‌سؤالات",
 "آزمون نهایی و رفع اشکال"
 ]]
+
 ];
 
-const exams=[
-["۵ دی","فیزیک"],
-["۷ دی","دینی"],
-["۹ دی","شیمی"],
-["۱۲ دی","ریاضی"],
-["۱۴ دی","عربی"],
-["۱۹ دی","زیست"],
-["۲۱ دی","زبان"],
-["۲۷ دی","فارسی"],
-["۳ بهمن","سلامت و بهداشت"],
-["۵ بهمن","هویت اجتماعی"]
-];
 
-const fa=n=>Number(n).toLocaleString("fa-IR");
-const total=days.reduce((a,d)=>a+d[3].length,0);
+/* =========================
+   ۲. تنظیمات
+========================= */
 
-/* تیک‌های پیش‌فرض تا پایان ۸ دی */
-const defaultState={};
+const STORE_KEY = "mobina-study-diary-v1";
+
+const BIN_ID = "6b2a644d27a63f3294d3a036";
+
+const ACCESS_KEY = "$2a$10$EdD1Tb2fCrYeGJ2yGfclLeYEzNveoogK/6/gGTlYwaK0Sb8DcharG";
+
+const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+
+const total = days.reduce((n,d)=>n+d[3].length,0);
+
+const fa = n => Number(n).toLocaleString("fa-IR");
+
+const defaultDone = [];
+
 days.forEach((day,i)=>{
- day[3].forEach((task,j)=>{
-  if(i<8) defaultState[`${i}-${j}`]=true;
+ day[3].forEach(()=>{
+  defaultDone.push(i<8);
  });
 });
 
-let state={...defaultState};
-let opened=new Set(days.map((_,i)=>String(i)));
-let cloudReady=false;
-let saveTimer=null;
 
-function setSync(msg,kind=""){
- document.getElementById("syncText").textContent=msg;
+/* =========================
+   ۳. وضعیت برنامه
+========================= */
+
+let state = {
+ done:[...defaultDone],
+ expanded:days.map(()=>true)
+};
+
+let cloudReady = false;
+let saving = false;
+let pendingSave = false;
+let saveTimer = null;
+
+
+/* =========================
+   ۴. ذخیره محلی
+========================= */
+
+function saveLocal(){
+ try{
+  localStorage.setItem(STORE_KEY,JSON.stringify(state));
+  return true;
+ }catch(error){
+  console.error("Local storage error:",error);
+  return false;
+ }
+}
+
+function loadLocal(){
+ try{
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY)||"null");
+
+  if(saved && Array.isArray(saved.done)){
+   state.done = Array.from(
+    {length:total},
+    (_,i)=>saved.done[i]===undefined
+      ? defaultDone[i]
+      : Boolean(saved.done[i])
+   );
+
+   if(Array.isArray(saved.expanded)){
+    state.expanded = days.map(
+     (_,i)=>saved.expanded[i]!==false
+    );
+   }
+  }
+ }catch(error){
+  console.error("Local load error:",error);
+ }
+}
+
+
+/* =========================
+   ۵. وضعیت اتصال
+========================= */
+
+function setSync(message,kind=""){
+ document.getElementById("syncText").textContent=message;
  document.getElementById("syncDot").className="dot "+kind;
 }
 
-function render(){
- const done=Object.values(state).filter(Boolean).length;
- const pct=Math.round(done/total*100);
 
- document.getElementById("percent").textContent=fa(pct)+"٪";
+/* =========================
+   ۶. زمان‌بندی ذخیره
+========================= */
+
+function scheduleSave(){
+
+ saveLocal();
+
+ if(!cloudReady){
+  setSync("تغییرات روی همین دستگاه ذخیره شد؛ اتصال ابری برقرار نیست.","err");
+  return;
+ }
+
+ setSync("در حال ذخیره تغییرات...");
+
+ clearTimeout(saveTimer);
+
+ saveTimer=setTimeout(()=>{
+  pushCloud();
+ },650);
+}
+
+
+/* =========================
+   ۷. ذخیره ابری
+========================= */
+
+async function pushCloud(){
+
+ if(!cloudReady)return;
+
+ if(saving){
+  pendingSave=true;
+  return;
+ }
+
+ saving=true;
+
+ try{
+
+  do{
+
+   pendingSave=false;
+
+   const payload={
+    version:2,
+    done:[...state.done],
+    expanded:[...state.expanded]
+   };
+
+   const response=await fetch(API_URL,{
+    method:"PUT",
+    headers:{
+     "Content-Type":"application/json",
+     "X-Access-Key":ACCESS_KEY
+    },
+    body:JSON.stringify(payload)
+   });
+
+   if(!response.ok){
+    const detail=await response.text();
+    throw new Error(`HTTP ${response.status}: ${detail}`);
+   }
+
+  }while(pendingSave);
+
+  setSync("همگام‌سازی انجام شد ♡","ok");
+
+ }catch(error){
+
+  console.error("JSONBin save failed:",error);
+
+  setSync(
+   "ذخیره ابری ناموفق بود؛ اتصال اینترنت یا مجوز کلید را بررسی کن.",
+   "err"
+  );
+
+ }finally{
+
+  saving=false;
+
+  if(pendingSave){
+   pendingSave=false;
+   pushCloud();
+  }
+ }
+}
+
+
+/* =========================
+   ۸. بارگذاری ابری
+========================= */
+
+async function loadCloud(){
+
+ setSync("در حال دریافت آخرین وضعیت...");
+
+ try{
+
+  const response=await fetch(`${API_URL}?meta=false`,{
+   method:"GET",
+   headers:{
+    "X-Access-Key":ACCESS_KEY
+   }
+  });
+
+  if(!response.ok){
+   const detail=await response.text();
+   throw new Error(`HTTP ${response.status}: ${detail}`);
+  }
+
+  const data=await response.json();
+
+  const record=data.record??data;
+
+  if(!record || typeof record!=="object"){
+   throw new Error("ساختار اطلاعات Bin معتبر نیست.");
+  }
+
+  /*
+    اطلاعات قبلی ممکن است فقط آرایه done داشته باشند.
+    در این حالت وضعیت قبلی حفظ و به ساختار جدید تبدیل می‌شود.
+  */
+
+  if(Array.isArray(record.done)){
+
+   const oldDone=record.done;
+
+   state.done=Array.from(
+    {length:total},
+    (_,i)=>oldDone[i]===undefined
+      ?state.done[i]
+      :Boolean(oldDone[i])
+   );
+
+   if(Array.isArray(record.expanded)){
+
+    state.expanded=days.map(
+     (_,i)=>record.expanded[i]===undefined
+      ?state.expanded[i]
+      :record.expanded[i]!==false
+    );
+
+   }
+
+  }
+
+  cloudReady=true;
+
+  saveLocal();
+
+  render();
+
+  const needsMigration =
+   !Array.isArray(record.done) ||
+   record.done.length!==total ||
+   !Array.isArray(record.expanded) ||
+   record.expanded.length!==days.length;
+
+  if(needsMigration){
+
+   setSync("اطلاعات قبلی دریافت شد؛ در حال به‌روزرسانی...");
+
+   await pushCloud();
+
+  }else{
+
+   setSync("آخرین وضعیت دریافت و همگام‌سازی شد ♡","ok");
+
+  }
+
+ }catch(error){
+
+  console.error("JSONBin load failed:",error);
+
+  cloudReady=false;
+
+  render();
+
+  setSync(
+   "اتصال ابری برقرار نشد؛ اطلاعات محلی حفظ شده‌اند.",
+   "err"
+  );
+
+ }
+}
+
+
+/* =========================
+   ۹. محاسبه پیشرفت
+========================= */
+
+function updateProgress(){
+
+ const done=state.done.filter(Boolean).length;
+
+ const remaining=total-done;
+
+ const percent=Math.round(done/total*100);
+
+ document.getElementById("percent").textContent=fa(percent)+"٪";
+
  document.getElementById("counts").textContent=
   `${fa(done)} از ${fa(total)} کار انجام‌شده`;
 
  document.getElementById("completed").textContent=fa(done);
- document.getElementById("remaining").textContent=fa(total-done);
+
+ document.getElementById("remaining").textContent=fa(remaining);
+
  document.getElementById("total").textContent=fa(total);
- document.getElementById("bar").style.width=pct+"%";
 
- document.getElementById("days").innerHTML=days.map((d,i)=>{
-  const n=d[3].filter((_,j)=>state[`${i}-${j}`]).length;
-  const open=opened.has(String(i));
+ document.getElementById("bar").style.width=percent+"%";
 
-  return `
-  <article class="day ${n===d[3].length?"complete":""}">
-   <button class="day-head" data-day="${i}">
-    <span>
-     <span class="day-title">
-      ${d[0]}
-      <small class="dow">${d[1]}</small>
-      ${d[2]?`<small class="examtag">${d[2]}</small>`:""}
-     </span>
-     <small class="day-meta">${fa(n)} از ${fa(d[3].length)} کار انجام‌شده</small>
-    </span>
-    <span class="chev">${open?"⌃":"⌄"}</span>
-   </button>
-   ${open?`
-    <div class="tasks">
-     ${d[3].map((t,j)=>`
-      <label class="task ${state[`${i}-${j}`]?"done":""}">
-       <input type="checkbox" data-task="${i}-${j}"
-        ${state[`${i}-${j}`]?"checked":""}>
-       <span>${t}</span>
-      </label>
-     `).join("")}
-    </div>
-   `:""}
-  </article>`;
- }).join("");
-
- document.getElementById("exams").innerHTML=exams.map(e=>`
-  <div class="exam">
-   <time>${e[0]}</time><span>${e[1]}</span>
-  </div>
- `).join("");
-
- document.getElementById("toggleAll").textContent=
-  opened.size===days.length?"بستن همه":"باز کردن همه";
 }
 
-/* ذخیره ابری */
-function scheduleSave(){
- if(!cloudReady)return;
- clearTimeout(saveTimer);
- saveTimer=setTimeout(saveCloud,700);
+
+/* =========================
+   ۱۰. تقویم امتحانات
+========================= */
+
+const exams=[
+ ["۵ دی","فیزیک"],
+ ["۷ دی","دینی"],
+ ["۹ دی","شیمی"],
+ ["۱۲ دی","ریاضی"],
+ ["۱۴ دی","عربی"],
+ ["۱۹ دی","زیست"],
+ ["۲۱ دی","زبان"],
+ ["۲۷ دی","فارسی"],
+ ["۳ بهمن","سلامت و بهداشت"],
+ ["۵ بهمن","هویت اجتماعی"]
+];
+
+function renderExams(){
+
+ const host=document.getElementById("exams");
+
+ host.innerHTML="";
+
+ exams.forEach(exam=>{
+
+  const item=document.createElement("div");
+  item.className="exam";
+
+  const date=document.createElement("time");
+  date.textContent=exam[0];
+
+  const subject=document.createElement("span");
+  subject.textContent=exam[1];
+
+  item.append(date,subject);
+
+  host.appendChild(item);
+
+ });
+
 }
 
-async function saveCloud(){
- if(!cloudReady)return;
- setSync("در حال ذخیره تغییرات...");
 
- try{
-  const completed=days.flatMap((d,i)=>
-   d[3].map((t,j)=>!!state[`${i}-${j}`])
+/* =========================
+   ۱۱. نمایش روزها
+========================= */
+
+function render(){
+
+ const host=document.getElementById("days");
+
+ host.innerHTML="";
+
+ days.forEach((day,dayIndex)=>{
+
+  const tasks=day[3];
+
+  const offset=days
+   .slice(0,dayIndex)
+   .reduce((n,d)=>n+d[3].length,0);
+
+  const checked=tasks.filter(
+   (_,taskIndex)=>state.done[offset+taskIndex]
+  ).length;
+
+  const complete=checked===tasks.length;
+
+  const card=document.createElement("article");
+
+  card.className="day"+(complete?" complete":"");
+
+  /* سربرگ روز */
+
+  const head=document.createElement("button");
+
+  head.className="day-head";
+
+  head.type="button";
+
+  head.setAttribute(
+   "aria-expanded",
+   String(state.expanded[dayIndex])
   );
 
-  const response=await fetch(API,{
-   method:"PUT",
-   headers:{
-    "Content-Type":"application/json",
-    "X-Access-Key":ACCESS_KEY
-   },
-   body:JSON.stringify({
-    version:2,
-    done:completed
-   })
+  const left=document.createElement("span");
+
+  const title=document.createElement("span");
+
+  title.className="day-title";
+
+  const date=document.createElement("span");
+  date.textContent=day[0];
+
+  const dow=document.createElement("small");
+  dow.className="dow";
+  dow.textContent=day[1];
+
+  title.append(date,dow);
+
+  if(day[2]){
+
+   const examTag=document.createElement("small");
+
+   examTag.className="examtag";
+
+   examTag.textContent=day[2];
+
+   title.appendChild(examTag);
+
+  }
+
+  const meta=document.createElement("small");
+
+  meta.className="day-meta";
+
+  meta.textContent=
+   `${fa(checked)} از ${fa(tasks.length)} کار انجام‌شده`;
+
+  left.append(title,meta);
+
+  const chev=document.createElement("span");
+
+  chev.className="chev";
+
+  chev.textContent=state.expanded[dayIndex]?"⌃":"⌄";
+
+  head.append(left,chev);
+
+  head.addEventListener("click",()=>{
+
+   state.expanded[dayIndex]=!state.expanded[dayIndex];
+
+   scheduleSave();
+
+   render();
+
   });
 
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  setSync("همگام‌سازی انجام شد","ok");
+  card.appendChild(head);
 
- }catch(error){
-  setSync("ذخیره ناموفق بود؛ اتصال یا مجوز Update را بررسی کن","err");
- }
-}
 
-async function loadCloud(){
- try{
-  const response=await fetch(API+"?meta=false",{
-   headers:{"X-Access-Key":ACCESS_KEY}
-  });
+  /* نمایش تسک‌ها */
 
-  if(!response.ok)throw new Error("HTTP "+response.status);
+  if(state.expanded[dayIndex]){
 
-  const payload=await response.json();
-  const record=payload.record??payload;
+   const taskContainer=document.createElement("div");
 
-  /*
-   * اگر داده قبلی ساختار قدیمی داشته باشد،
-   * تیک‌های پیش‌فرض روزهای ۱ تا ۸ حفظ می‌شوند.
-   */
-  if(record && record.version===2 &&
-     Array.isArray(record.done) && record.done.length===total){
+   taskContainer.className="tasks";
 
-    state={};
-    let k=0;
-    days.forEach((d,i)=>{
-     d[3].forEach((t,j)=>{
-      state[`${i}-${j}`]=!!record.done[k++];
-     });
+   tasks.forEach((task,taskIndex)=>{
+
+    const index=offset+taskIndex;
+
+    const row=document.createElement("label");
+
+    row.className="task"+(
+     state.done[index]?" done":""
+    );
+
+    const checkbox=document.createElement("input");
+
+    checkbox.type="checkbox";
+
+    checkbox.checked=state.done[index];
+
+    checkbox.setAttribute("aria-label",task);
+
+    const text=document.createElement("span");
+
+    text.textContent=task;
+
+    checkbox.addEventListener("change",()=>{
+
+     state.done[index]=checkbox.checked;
+
+     scheduleSave();
+
+     render();
+
     });
 
-  }else{
-   state={...defaultState};
+    row.append(checkbox,text);
+
+    taskContainer.appendChild(row);
+
+   });
+
+   card.appendChild(taskContainer);
+
   }
 
-  cloudReady=true;
-  render();
-  setSync("به فضای ابری متصل شد","ok");
+  host.appendChild(card);
 
-  if(!record || record.version!==2 ||
-     !Array.isArray(record.done) || record.done.length!==total){
-   await saveCloud();
-  }
+ });
 
- }catch(error){
-  cloudReady=false;
-  render();
-  setSync("اتصال ناموفق؛ کلید و مجوز Read/Update را بررسی کن","err");
- }
+ updateProgress();
+
+ updateToggleButton();
+
 }
 
-/* تغییر چک‌باکس */
-document.getElementById("days").addEventListener("change",e=>{
- const el=e.target;
- if(el.matches("[data-task]")){
-  state[el.dataset.task]=el.checked;
-  render();
-  scheduleSave();
- }
-});
 
-/* باز و بسته کردن روزها */
-document.getElementById("days").addEventListener("click",e=>{
- const b=e.target.closest("[data-day]");
- if(!b)return;
+/* =========================
+   ۱۲. باز و بسته کردن همه
+========================= */
 
- const id=b.dataset.day;
- opened.has(id)?opened.delete(id):opened.add(id);
- render();
-});
+function updateToggleButton(){
 
-/* باز و بسته کردن همه */
+ const allOpen=state.expanded.every(Boolean);
+
+ document.getElementById("toggleAll").textContent=
+  allOpen?"بستن همه":"باز کردن همه";
+
+}
+
 document.getElementById("toggleAll").addEventListener("click",()=>{
- opened=opened.size===days.length
-  ?new Set()
-  :new Set(days.map((_,i)=>String(i)));
+
+ const allOpen=state.expanded.every(Boolean);
+
+ state.expanded=days.map(()=>!allOpen);
+
+ scheduleSave();
+
  render();
+
 });
 
-/* پاک کردن تیک‌ها */
+
+/* =========================
+   ۱۳. پاک کردن تیک‌ها
+========================= */
+
 document.getElementById("reset").addEventListener("click",()=>{
- if(confirm("همه تیک‌ها، حتی تیک‌های روزهای ۱ تا ۸، پاک شوند؟")){
-  state={};
-  render();
+
+ if(confirm("همه تیک‌ها پاک شوند و برنامه از ابتدا شروع شود؟")){
+
+  state.done=Array(total).fill(false);
+
   scheduleSave();
+
+  render();
+
  }
+
 });
 
-/* شروع برنامه */
+
+/* =========================
+   ۱۴. شروع برنامه
+========================= */
+
+loadLocal();
+
+renderExams();
+
 render();
+
 loadCloud();
+
 </script>
+
 </body>
 </html>
